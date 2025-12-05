@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  caching-service:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./caching_service.db:/app/caching_service.db
+    environment:
+      - DATABASE_URL=sqlite:///./caching_service.db
+
+
